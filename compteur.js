@@ -9,7 +9,8 @@
   }).then(({ views }) => {
     const label = document.getElementById("blog-pageviews");
     if (!label || !Number.isSafeInteger(views) || views < 0) return;
-    label.textContent = new Intl.NumberFormat("fr-CA").format(views) + (views === 1 ? " vue du blog" : " vues du blog");
+    label.textContent = "Visiteurs : " + new Intl.NumberFormat("fr-CA").format(views);
+    label.title = "Nombre de pages consultées, et non de visiteurs uniques.";
     label.hidden = false;
   }).catch(() => {});
   if (document.prerendering) document.addEventListener("prerenderingchange", count, {once: true});
