@@ -9,7 +9,7 @@
   }).then(({ views }) => {
     const label = document.getElementById("blog-pageviews");
     if (!label || !Number.isSafeInteger(views) || views < 0) return;
-    label.textContent = new Intl.NumberFormat("fr-CA").format(views) + (views === 1 ? " page consultée" : " pages consultées");
+    label.textContent = new Intl.NumberFormat("fr-CA").format(views) + (views === 1 ? " vue du blog" : " vues du blog");
     label.hidden = false;
   }).catch(() => {});
   if (document.prerendering) document.addEventListener("prerenderingchange", count, {once: true});
